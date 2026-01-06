@@ -32,8 +32,9 @@ describe('RateLimitGuard', () => {
 
   it('devrait lever une erreur 401 si le token est manquant', () => {
     const context = createMockContext(undefined, 'test');
+
     expect(() => guard.canActivate(context)).toThrow(
-      expect.objectContaining({ status: 401 }),
+      expect.objectContaining({ status: 401 }) as unknown as Error,
     );
   });
 
@@ -43,7 +44,7 @@ describe('RateLimitGuard', () => {
       'word '.repeat(80001),
     );
     expect(() => guard.canActivate(context)).toThrow(
-      expect.objectContaining({ status: 402 }),
+      expect.objectContaining({ status: 402 }) as unknown as Error,
     );
   });
 });

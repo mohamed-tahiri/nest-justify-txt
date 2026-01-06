@@ -4,6 +4,6 @@ import { JustifyService } from './justify.service';
 
 @Module({
   controllers: [JustifyController],
-  providers: [JustifyService]
+  providers: [JustifyService],
 })
 export class JustifyModule {}

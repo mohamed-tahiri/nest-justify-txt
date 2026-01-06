@@ -3,6 +3,7 @@ import { INestApplication, HttpStatus } from '@nestjs/common';
 import request from 'supertest';
 import { AppModule } from './../src/app.module';
 import * as bodyParser from 'body-parser';
+import { Server } from 'http';
 
 interface TokenResponse {
   token: string;
@@ -28,7 +29,7 @@ describe('App (e2e)', () => {
     let token: string;
 
     it('/api/token (POST) - Couvre AuthController', async () => {
-      const response = await request(app.getHttpServer())
+      const response = await request(app.getHttpServer() as Server)
         .post('/api/token')
         .send({ email: 'test@tictactrip.fr' })
         .expect(HttpStatus.CREATED);
@@ -39,7 +40,7 @@ describe('App (e2e)', () => {
     });
 
     it('/api/justify (POST) - Couvre JustifyController', async () => {
-      const response = await request(app.getHttpServer())
+      const response = await request(app.getHttpServer() as Server)
         .post('/api/justify')
         .set('Authorization', `Bearer ${token}`)
         .set('Content-Type', 'text/plain')
@@ -52,7 +53,7 @@ describe('App (e2e)', () => {
     });
 
     it('/api/justify (POST) - 401 Unauthorized', () => {
-      return request(app.getHttpServer())
+      return request(app.getHttpServer() as Server)
         .post('/api/justify')
         .set('Content-Type', 'text/plain')
         .send('fail')
